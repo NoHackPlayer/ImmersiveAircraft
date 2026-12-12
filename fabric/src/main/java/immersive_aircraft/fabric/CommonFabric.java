@@ -50,15 +50,15 @@ public final class CommonFabric implements ModInitializer {
 
         // Register event for syncing aircraft upgrades.
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(this::onSyncDatapack);
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> CobaltFuelRegistryImpl.setFuelValues(server.overworld().fuelValues()));
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CobaltFuelRegistryImpl.setFuelValues(null));
+        ServerLifecycleEvents.SERVER_STARTED.register(CobaltFuelRegistryImpl::setServer);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CobaltFuelRegistryImpl.setServer(null));
     }
 
     /**
      * Send sync packets for upgrades when datapack is reloaded.
      */
     private void onSyncDatapack(ServerPlayer player, boolean joined) {
-        CobaltFuelRegistryImpl.setFuelValues(player.level().fuelValues());
+        CobaltFuelRegistryImpl.setServer(player.level().getServer());
         NetworkHandler.sendToPlayer(new VehicleUpgradesMessage(), player);
         NetworkHandler.sendToPlayer(new AircraftDataMessage(), player);
     }

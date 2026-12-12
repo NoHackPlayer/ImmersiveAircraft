@@ -17,11 +17,14 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
 public final class MidnightControlsInput implements ControllerInput {
+    private static final int GAMEPAD_BUTTON_DPAD_DOWN = 13;
+    private static final int GAMEPAD_AXIS_LEFT_TRIGGER = 4;
+    private static final int GAMEPAD_AXIS_RIGHT_TRIGGER = 5;
+
     public static void registerDefaults() {
         MidnightControlsCompat.registerCompatHandler(new CompatHandler() {
             @Override
@@ -29,7 +32,7 @@ public final class MidnightControlsInput implements ControllerInput {
                 // Register after config loading, before automatic keybind import.
                 MidnightControlsConfig.excludedKeybindings.add(KeyBindings.boost.getName());
                 ButtonBinding boost = new ButtonBinding(KeyBindings.boost.getName(),
-                        new int[]{GLFW.GLFW_GAMEPAD_BUTTON_DPAD_DOWN}, List.of(), InputHandlers::inGame, false);
+                        new int[]{GAMEPAD_BUTTON_DPAD_DOWN}, List.of(), InputHandlers::inGame, false);
                 boost.setKeyBinding(KeyBindings.boost);
                 ButtonBinding.GAMEPLAY_CATEGORY.registerBinding(boost);
                 InputManager.registerBinding(boost);
@@ -59,7 +62,7 @@ public final class MidnightControlsInput implements ControllerInput {
         if (!binding.isAvailable()) return 0;
         for (int button : binding.getButton()) {
             int axis = button % 500 - 100;
-            if (axis == GLFW.GLFW_GAMEPAD_AXIS_LEFT_TRIGGER || axis == GLFW.GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER) {
+            if (axis == GAMEPAD_AXIS_LEFT_TRIGGER || axis == GAMEPAD_AXIS_RIGHT_TRIGGER) {
                 if (!binding.isPressed() && (binding.getButton().length > 1 || InputManager.getBindingState(binding).isPressed())) return 0;
                 var controller = button >= 500 ? MidnightControlsConfig.getSecondController().orElse(null) : MidnightControlsConfig.getController();
                 if (controller == null || !controller.isGamepad()) return 0;
