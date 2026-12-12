@@ -103,11 +103,10 @@ public class KeyBindings {
     }
 
     public static void refreshPhysicalKeys(Iterable<KeyMapping> bindings) {
-        var window = Minecraft.getInstance().getWindow();
         for (KeyMapping binding : bindings) {
             InputConstants.Key key = getBoundKey(binding);
             if (key.getType() == InputConstants.Type.KEYBOARD && !key.equals(InputConstants.UNKNOWN)) {
-                boolean pressed = InputConstants.isKeyDown(window, key.getValue());
+                boolean pressed = InputConstants.isKeyDown(key.getValue());
                 setPhysicalKey(key, pressed);
                 if (binding instanceof MultiKeyMapping) {
                     binding.setDown(pressed);

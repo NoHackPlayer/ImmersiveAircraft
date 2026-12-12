@@ -60,18 +60,6 @@ public final class MidnightControlsInput implements ControllerInput {
 
     private static float bindingValue(ButtonBinding binding) {
         if (!binding.isAvailable()) return 0;
-        for (int button : binding.getButton()) {
-            int axis = button % 500 - 100;
-            if (axis == GAMEPAD_AXIS_LEFT_TRIGGER || axis == GAMEPAD_AXIS_RIGHT_TRIGGER) {
-                if (!binding.isPressed() && (binding.getButton().length > 1 || InputManager.getBindingState(binding).isPressed())) return 0;
-                var controller = button >= 500 ? MidnightControlsConfig.getSecondController().orElse(null) : MidnightControlsConfig.getController();
-                if (controller == null || !controller.isGamepad()) return 0;
-                // MidnightControls 1.10 binarizes triggers and doesn't populate their BUTTON_VALUES.
-                float value = (controller.getState().axes(axis) + 1) * 0.5f;
-                return value <= MidnightControlsConfig.triggerDeadZone ? 0 : value;
-            }
-            if (ButtonBinding.isAxis(button)) break;
-        }
         return InputManager.getBindingValue(binding, binding.isPressed() ? ButtonState.REPEAT : ButtonState.NONE);
     }
 

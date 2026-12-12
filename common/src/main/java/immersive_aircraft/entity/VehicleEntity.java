@@ -536,7 +536,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     @Override
     protected InterpolationHandler createInterpolationHandler() {
-        return new LinearInterpolationHandler(this, 10);
+        return LinearInterpolationHandler.create(this, 10);
     }
 
     protected boolean useAirplaneControls() {
