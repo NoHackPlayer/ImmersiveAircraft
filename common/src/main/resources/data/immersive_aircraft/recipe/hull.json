@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "LLL",
-    "III",
+    "BDB",
     "LLL"
   ],
   "key": {
     "L": "#minecraft:logs",
-    "I": "minecraft:iron_ingot"
+    "B": "minecraft:iron_block",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "immersive_aircraft:hull"

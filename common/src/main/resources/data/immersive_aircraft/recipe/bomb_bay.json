@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "ITI",
-    "I I",
-    "   "
+    "TDT",
+    "I I"
   ],
   "key": {
+    "I": "minecraft:iron_block",
     "T": "minecraft:tnt",
-    "I": "minecraft:iron_ingot"
+    "D": "minecraft:dispenser"
   },
   "result": {
     "id": "immersive_aircraft:bomb_bay"

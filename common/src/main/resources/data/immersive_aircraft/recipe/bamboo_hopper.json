@@ -2,14 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "PHP",
-    "BEB",
-    "BBB"
+    "GEG",
+    "BDB"
   ],
   "key": {
+    "P": "immersive_aircraft:biplane",
+    "H": "immersive_aircraft:hull_reinforcement",
+    "G": "immersive_aircraft:industrial_gears",
+    "E": "immersive_aircraft:eco_engine",
     "B": "minecraft:bamboo_block",
-    "H": "immersive_aircraft:hull",
-    "E": "immersive_aircraft:engine",
-    "P": "immersive_aircraft:biplane"
+    "D": "minecraft:diamond_block"
   },
   "result": {
     "id": "immersive_aircraft:bamboo_hopper"

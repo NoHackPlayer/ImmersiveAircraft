@@ -1,13 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CAC",
-    "CHC",
-    "   "
+    "CSC",
+    "GAG",
+    "HHH"
   ],
   "key": {
-    "A": "immersive_aircraft:airship",
     "C": "minecraft:chest",
+    "S": "immersive_aircraft:sail",
+    "G": "immersive_aircraft:industrial_gears",
+    "A": "immersive_aircraft:airship",
     "H": "immersive_aircraft:hull"
   },
   "result": {

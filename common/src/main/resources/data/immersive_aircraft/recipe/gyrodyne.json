@@ -3,12 +3,13 @@
   "pattern": [
     " S ",
     "HPH",
-    " S "
+    "SGS"
   ],
   "key": {
     "S": "immersive_aircraft:sail",
     "H": "immersive_aircraft:hull",
-    "P": "immersive_aircraft:propeller"
+    "P": "immersive_aircraft:propeller",
+    "G": "immersive_aircraft:industrial_gears"
   },
   "result": {
     "id": "immersive_aircraft:gyrodyne"

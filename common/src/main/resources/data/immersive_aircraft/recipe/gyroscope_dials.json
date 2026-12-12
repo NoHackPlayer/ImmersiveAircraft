@@ -2,14 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "CCC",
-    "SGV",
-    "   "
+    "NGV",
+    "DDD"
   ],
   "key": {
-    "S": "minecraft:note_block",
-    "G": "immersive_aircraft:gyroscope",
     "C": "minecraft:clock",
-    "V": "minecraft:lever"
+    "N": "minecraft:note_block",
+    "G": "immersive_aircraft:gyroscope",
+    "V": "minecraft:lever",
+    "D": "minecraft:gold_ingot"
   },
   "result": {
     "id": "immersive_aircraft:gyroscope_dials"

@@ -1,13 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "T  ",
-    "C  ",
+    "GTG",
+    "C C",
     "   "
   ],
   "key": {
+    "G": "minecraft:gold_block",
     "T": "minecraft:spyglass",
-    "C": "minecraft:copper_ingot"
+    "C": "minecraft:copper_block"
   },
   "result": {
     "id": "immersive_aircraft:telescope"

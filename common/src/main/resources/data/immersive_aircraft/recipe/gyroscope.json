@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "RCR",
-    "   ",
-    "   "
+    "DQD",
+    "RBR"
   ],
   "key": {
+    "R": "minecraft:comparator",
     "C": "minecraft:compass",
-    "R": "minecraft:comparator"
+    "D": "minecraft:diamond",
+    "Q": "minecraft:quartz_block",
+    "B": "minecraft:redstone_block"
   },
   "result": {
     "id": "immersive_aircraft:gyroscope"

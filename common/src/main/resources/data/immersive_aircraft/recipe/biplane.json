@@ -1,14 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " H ",
+    "SHS",
     "HEP",
-    " H "
+    "GHD"
   ],
   "key": {
+    "S": "immersive_aircraft:sail",
     "H": "immersive_aircraft:hull",
     "E": "immersive_aircraft:engine",
-    "P": "immersive_aircraft:propeller"
+    "P": "immersive_aircraft:enhanced_propeller",
+    "G": "immersive_aircraft:industrial_gears",
+    "D": "immersive_aircraft:improved_landing_gear"
   },
   "result": {
     "id": "immersive_aircraft:biplane"

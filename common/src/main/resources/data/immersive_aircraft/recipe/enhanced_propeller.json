@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CC ",
+    "DD ",
     " P ",
-    " CC"
+    " DD"
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
+    "D": "minecraft:diamond",
     "P": "immersive_aircraft:propeller"
   },
   "result": {

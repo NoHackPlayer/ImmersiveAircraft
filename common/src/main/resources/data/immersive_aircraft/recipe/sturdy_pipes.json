@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "  C",
-    "ICI",
+    "BCB",
     "C  "
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
-    "I": "minecraft:iron_ingot"
+    "C": "minecraft:copper_block",
+    "B": "minecraft:iron_block"
   },
   "result": {
     "id": "immersive_aircraft:sturdy_pipes"

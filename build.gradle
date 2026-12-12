@@ -15,7 +15,7 @@ def getAppVersion = { ->
 
 allprojects {
     group = rootProject.group_id
-    version = getAppVersion()
+    version = rootProject.hasProperty("mod_version") ? rootProject.mod_version : getAppVersion()
 }
 
 subprojects {

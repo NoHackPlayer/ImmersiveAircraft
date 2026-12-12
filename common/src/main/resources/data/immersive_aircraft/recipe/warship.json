@@ -3,14 +3,15 @@
   "pattern": [
     "SHS",
     "EAE",
-    "HGH"
+    "RGR"
   ],
   "key": {
     "S": "immersive_aircraft:sail",
-    "H": "immersive_aircraft:hull",
-    "E": "immersive_aircraft:engine",
-    "G": "immersive_aircraft:industrial_gears",
-    "A": "immersive_aircraft:cargo_airship"
+    "H": "immersive_aircraft:hull_reinforcement",
+    "E": "immersive_aircraft:nether_engine",
+    "A": "immersive_aircraft:cargo_airship",
+    "R": "immersive_aircraft:rotary_cannon",
+    "G": "minecraft:netherite_block"
   },
   "result": {
     "id": "immersive_aircraft:warship"

@@ -1,13 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CCS",
-    "CCS",
-    "CCS"
+    "WWS",
+    "WLS",
+    "WWS"
   ],
   "key": {
-    "S": "minecraft:string",
-    "C": "minecraft:white_carpet"
+    "W": "minecraft:white_wool",
+    "L": "minecraft:phantom_membrane",
+    "S": "minecraft:string"
   },
   "result": {
     "id": "immersive_aircraft:sail"

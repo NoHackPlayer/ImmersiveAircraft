@@ -2,11 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "SSS",
-    "SSS",
+    "SGS",
     "HHE"
   ],
   "key": {
     "S": "immersive_aircraft:sail",
+    "G": "immersive_aircraft:gyroscope",
     "H": "immersive_aircraft:hull",
     "E": "immersive_aircraft:engine"
   },

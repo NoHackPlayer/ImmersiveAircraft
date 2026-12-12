@@ -2,13 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "PBP",
-    "BEB",
+    "GEG",
     "PBP"
   ],
   "key": {
-    "E": "immersive_aircraft:engine",
-    "B": "minecraft:bamboo",
-    "P": "immersive_aircraft:propeller"
+    "P": "immersive_aircraft:propeller",
+    "B": "minecraft:bamboo_block",
+    "G": "immersive_aircraft:industrial_gears",
+    "E": "immersive_aircraft:engine"
   },
   "result": {
     "id": "immersive_aircraft:quadrocopter"

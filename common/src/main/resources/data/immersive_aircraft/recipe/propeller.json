@@ -2,11 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "II ",
-    " I ",
+    " D ",
     " II"
   ],
   "key": {
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_block",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "immersive_aircraft:propeller"

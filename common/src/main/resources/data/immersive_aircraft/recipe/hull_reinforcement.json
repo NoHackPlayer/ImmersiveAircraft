@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "III",
-    "HHH",
+    "HNH",
     "III"
   ],
   "key": {
+    "I": "minecraft:iron_block",
     "H": "immersive_aircraft:hull",
-    "I": "minecraft:iron_ingot"
+    "N": "minecraft:netherite_ingot"
   },
   "result": {
     "id": "immersive_aircraft:hull_reinforcement"

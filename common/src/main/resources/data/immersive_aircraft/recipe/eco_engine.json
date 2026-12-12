@@ -1,15 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CNC",
-    "NEN",
-    "RRR"
+    "SGS",
+    "GEG",
+    "BMB"
   ],
   "key": {
-    "C": "minecraft:slime_ball",
-    "R": "minecraft:brick",
-    "N": "minecraft:gold_ingot",
-    "E": "immersive_aircraft:engine"
+    "S": "minecraft:slime_block",
+    "G": "minecraft:gold_block",
+    "E": "immersive_aircraft:engine",
+    "B": "minecraft:emerald_block",
+    "M": "minecraft:redstone_block"
   },
   "result": {
     "id": "immersive_aircraft:eco_engine"

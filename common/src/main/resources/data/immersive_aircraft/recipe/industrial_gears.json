@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " II",
-    "CLI",
+    "CDI",
     "CC "
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
-    "I": "minecraft:iron_ingot",
-    "L": "minecraft:lever"
+    "I": "minecraft:iron_block",
+    "C": "minecraft:copper_block",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "immersive_aircraft:industrial_gears"

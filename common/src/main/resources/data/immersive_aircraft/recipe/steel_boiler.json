@@ -1,14 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CCC",
-    "CBC",
-    "CFC"
+    "III",
+    "IBI",
+    "IFI"
   ],
   "key": {
-    "C": "minecraft:iron_ingot",
-    "F": "minecraft:blast_furnace",
-    "B": "immersive_aircraft:boiler"
+    "I": "minecraft:iron_block",
+    "B": "immersive_aircraft:boiler",
+    "F": "minecraft:blast_furnace"
   },
   "result": {
     "id": "immersive_aircraft:steel_boiler"

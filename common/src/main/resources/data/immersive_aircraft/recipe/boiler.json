@@ -6,8 +6,8 @@
     "CFC"
   ],
   "key": {
-    "C": "minecraft:copper_ingot",
-    "F": "minecraft:furnace"
+    "C": "minecraft:copper_block",
+    "F": "minecraft:blast_furnace"
   },
   "result": {
     "id": "immersive_aircraft:boiler"

@@ -2,12 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " II",
-    "CCI",
-    "CC "
+    "SSI",
+    "DD "
   ],
   "key": {
-    "C": "minecraft:coal",
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_block",
+    "S": "minecraft:slime_block",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "immersive_aircraft:improved_landing_gear"

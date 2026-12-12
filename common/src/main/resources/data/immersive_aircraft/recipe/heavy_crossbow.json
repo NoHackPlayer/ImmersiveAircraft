@@ -1,14 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CH ",
-    "W  ",
-    "   "
+    "ICI",
+    "HIH",
+    "LBL"
   ],
   "key": {
+    "I": "minecraft:iron_block",
     "C": "minecraft:crossbow",
     "H": "minecraft:tripwire_hook",
-    "W": "#minecraft:logs"
+    "L": "#minecraft:logs",
+    "B": "minecraft:diamond"
   },
   "result": {
     "id": "immersive_aircraft:heavy_crossbow"
