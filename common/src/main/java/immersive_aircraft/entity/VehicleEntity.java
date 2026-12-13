@@ -462,7 +462,11 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             // Drop stuff if enabled
             if (serverLevel.getGameRules().get(GameRules.ENTITY_DROPS) && Config.getInstance().enableDropsForNonPlayer) {
                 dropInventory();
-                drop();
+                if (force) {
+                    dropCrashMaterials(serverLevel);
+                } else {
+                    drop();
+                }
             }
         } else {
             setHealth(health);
@@ -494,6 +498,94 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
                 spawnAtLocation(serverLevel, stack);
             }
         }
+    }
+
+    protected void dropCrashMaterials(ServerLevel serverLevel) {
+        if (!Config.getInstance().dropAircraft) return;
+        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(asItem()).getPath();
+        java.util.List<Item> pool = new java.util.ArrayList<>();
+        switch (path) {
+            case "airship" -> {
+                addItems(pool, "immersive_aircraft:sail", 5);
+                addItems(pool, "immersive_aircraft:gyroscope", 1);
+                addItems(pool, "immersive_aircraft:hull", 2);
+                addItems(pool, "immersive_aircraft:engine", 1);
+            }
+            case "biplane" -> {
+                addItems(pool, "immersive_aircraft:sail", 2);
+                addItems(pool, "immersive_aircraft:hull", 3);
+                addItems(pool, "immersive_aircraft:engine", 1);
+                addItems(pool, "immersive_aircraft:enhanced_propeller", 1);
+                addItems(pool, "immersive_aircraft:industrial_gears", 1);
+                addItems(pool, "immersive_aircraft:improved_landing_gear", 1);
+            }
+            case "cargo_airship" -> {
+                addItems(pool, "minecraft:chest", 2);
+                addItems(pool, "immersive_aircraft:sail", 6);
+                addItems(pool, "immersive_aircraft:industrial_gears", 2);
+                addItems(pool, "immersive_aircraft:hull", 5);
+                addItems(pool, "immersive_aircraft:gyroscope", 1);
+                addItems(pool, "immersive_aircraft:engine", 1);
+            }
+            case "gyrodyne" -> {
+                addItems(pool, "immersive_aircraft:sail", 3);
+                addItems(pool, "immersive_aircraft:hull", 2);
+                addItems(pool, "immersive_aircraft:propeller", 1);
+                addItems(pool, "immersive_aircraft:industrial_gears", 1);
+            }
+            case "quadrocopter" -> {
+                addItems(pool, "immersive_aircraft:propeller", 4);
+                addItems(pool, "minecraft:bamboo_block", 2);
+                addItems(pool, "immersive_aircraft:industrial_gears", 2);
+                addItems(pool, "immersive_aircraft:engine", 1);
+            }
+            case "bamboo_hopper" -> {
+                addItems(pool, "immersive_aircraft:sail", 4);
+                addItems(pool, "immersive_aircraft:hull", 6);
+                addItems(pool, "immersive_aircraft:engine", 2);
+                addItems(pool, "immersive_aircraft:enhanced_propeller", 2);
+                addItems(pool, "immersive_aircraft:industrial_gears", 4);
+                addItems(pool, "immersive_aircraft:improved_landing_gear", 2);
+                addItems(pool, "immersive_aircraft:hull_reinforcement", 1);
+                addItems(pool, "immersive_aircraft:eco_engine", 1);
+                addItems(pool, "minecraft:bamboo_block", 2);
+                addItems(pool, "minecraft:diamond_block", 1);
+            }
+            case "warship" -> {
+                addItems(pool, "immersive_aircraft:sail", 8);
+                addItems(pool, "immersive_aircraft:hull", 5);
+                addItems(pool, "immersive_aircraft:gyroscope", 1);
+                addItems(pool, "immersive_aircraft:engine", 1);
+                addItems(pool, "minecraft:chest", 2);
+                addItems(pool, "immersive_aircraft:industrial_gears", 2);
+                addItems(pool, "immersive_aircraft:hull_reinforcement", 1);
+                addItems(pool, "immersive_aircraft:nether_engine", 2);
+                addItems(pool, "immersive_aircraft:rotary_cannon", 2);
+                addItems(pool, "minecraft:netherite_block", 1);
+            }
+            default -> {
+                drop();
+                return;
+            }
+        }
+        if (pool.isEmpty()) return;
+        java.util.Collections.shuffle(pool, new java.util.Random(random.nextLong()));
+        int dropCount = Math.max(1, (int) Math.round(pool.size() * 0.6));
+        java.util.Map<Item, Integer> grouped = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < dropCount; i++) {
+            grouped.merge(pool.get(i), 1, Integer::sum);
+        }
+        for (java.util.Map.Entry<Item, Integer> e : grouped.entrySet()) {
+            spawnAtLocation(serverLevel, new ItemStack(e.getKey(), e.getValue()));
+        }
+    }
+
+    private static void addItems(java.util.List<Item> list, String idStr, int count) {
+        net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.tryParse(idStr);
+        if (id == null) return;
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> {
+            for (int i = 0; i < count; i++) list.add(item);
+        });
     }
 
     protected void addItemComponents(ItemStack stack) {
