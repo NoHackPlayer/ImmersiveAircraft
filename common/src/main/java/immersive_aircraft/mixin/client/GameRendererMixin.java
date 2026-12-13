@@ -26,18 +26,19 @@ public abstract class GameRendererMixin {
     @Unique
     private DeltaTracker immersiveAircraft$deltaTracker;
 
-    @Inject(method = "renderLevel", at = @At("HEAD"))
-    private void immersiveAircraft$captureDeltaTracker(DeltaTracker deltaTracker, CallbackInfo ci) {
-        immersiveAircraft$deltaTracker = deltaTracker;
+    @Inject(method = "renderLevel", at = @At("HEAD"), require = 0)
+    private void immersiveAircraft$captureDeltaTracker(CallbackInfo ci) {
+        immersiveAircraft$deltaTracker = net.minecraft.client.Minecraft.getInstance().getDeltaTracker();
     }
 
-    @ModifyArgs(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;bobHurt(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V"))
+    @ModifyArgs(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;bobHurt(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V"), require = 0)
     public void immersiveAircraft$renderWorld(Args args) {
         PoseStack poseStack = args.get(1);
         Entity entity = mainCamera.entity();
         //noinspection ConstantValue
         if (entity != null && !mainCamera.isDetached() && entity.getRootVehicle() instanceof VehicleEntity vehicle) {
-            float partialTicks = mainCamera.getCameraEntityPartialTicks(immersiveAircraft$deltaTracker);
+            DeltaTracker dt = immersiveAircraft$deltaTracker != null ? immersiveAircraft$deltaTracker : net.minecraft.client.Minecraft.getInstance().getDeltaTracker();
+            float partialTicks = mainCamera.getCameraEntityPartialTicks(dt);
             VehicleCameraTransform.apply(poseStack, partialTicks, entity, vehicle, mainCamera.xRot(), mainCamera.yRot());
         }
     }
